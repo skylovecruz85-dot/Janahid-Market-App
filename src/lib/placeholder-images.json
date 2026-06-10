@@ -1,0 +1,52 @@
+{
+  "placeholderImages": [
+    {
+      "id": "electronics",
+      "description": "Latest smartphone models",
+      "imageUrl": "https://picsum.photos/seed/elec1/600/400",
+      "imageHint": "smartphone electronics"
+    },
+    {
+      "id": "fashion",
+      "description": "Trendy summer clothing",
+      "imageUrl": "https://picsum.photos/seed/fash1/600/400",
+      "imageHint": "fashion clothing"
+    },
+    {
+      "id": "vehicles",
+      "description": "Compact city car",
+      "imageUrl": "https://picsum.photos/seed/car1/600/400",
+      "imageHint": "car vehicle"
+    },
+    {
+      "id": "property",
+      "description": "Modern apartment interior",
+      "imageUrl": "https://picsum.photos/seed/prop1/600/400",
+      "imageHint": "apartment property"
+    },
+    {
+      "id": "furniture",
+      "description": "Minimalist living room sofa",
+      "imageUrl": "https://picsum.photos/seed/furn1/600/400",
+      "imageHint": "furniture sofa"
+    },
+    {
+      "id": "beauty",
+      "description": "Skin care product set",
+      "imageUrl": "https://picsum.photos/seed/beau1/600/400",
+      "imageHint": "beauty cosmetics"
+    },
+    {
+      "id": "sports",
+      "description": "High-performance running shoes",
+      "imageUrl": "https://picsum.photos/seed/sport1/600/400",
+      "imageHint": "sports shoes"
+    },
+    {
+      "id": "qr-mock",
+      "description": "QR Code for Shop Sharing",
+      "imageUrl": "https://picsum.photos/seed/qr1/400/400",
+      "imageHint": "qr code"
+    }
+  ]
+}

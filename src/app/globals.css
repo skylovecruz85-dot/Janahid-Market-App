@@ -1,0 +1,113 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+    --primary: 190 100% 50%; /* #00C9FF */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 152 100% 50%; /* #00FF87 */
+    --secondary-foreground: 0 0% 0%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --accent: 271 76% 53%; /* #8A2BE2 */
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 190 100% 50%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 240 24% 5%; /* #0A0A0F */
+    --foreground: 0 0% 100%;
+    --card: 240 13% 12%; /* #1A1A22 */
+    --card-foreground: 0 0% 100%;
+    --popover: 240 13% 12%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 190 100% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 152 100% 50%;
+    --secondary-foreground: 0 0% 0%;
+    --muted: 240 5% 20%;
+    --muted-foreground: 240 4% 71%; /* #B0B0B8 */
+    --accent: 271 76% 53%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 11% 19%; /* #2A2A35 */
+    --input: 240 11% 19%;
+    --ring: 190 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-headline antialiased selection:bg-primary selection:text-white;
+  }
+}
+
+.neon-gradient {
+  background: linear-gradient(135deg, #00FF87 0%, #00C9FF 50%, #8A2BE2 100%);
+}
+
+.rainbow-text {
+  @apply bg-clip-text text-transparent transition-all duration-700;
+  background-image: linear-gradient(135deg, #00FF87 0%, #00C9FF 50%, #8A2BE2 100%);
+  background-size: 200% auto;
+}
+
+.rainbow-text:hover {
+  background-position: right center;
+}
+
+.neon-glow {
+  box-shadow: 0 0 20px rgba(0, 201, 255, 0.2);
+}
+
+.glass-card {
+  @apply bg-[#1A1A22]/60 backdrop-blur-xl border border-[#2A2A35];
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.8); opacity: 0.5; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.stagger-1 { animation-delay: 50ms; }
+.stagger-2 { animation-delay: 100ms; }
+.stagger-3 { animation-delay: 150ms; }
+.stagger-4 { animation-delay: 200ms; }
+.stagger-5 { animation-delay: 250ms; }

@@ -1,0 +1,126 @@
+
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Information about a user of the marketplace.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "shopName": { "type": "string", "description": "Custom business name for Pro Sellers." },
+        "bio": { "type": "string", "description": "Short business description." },
+        "email": { "type": "string", "format": "email" },
+        "photoURL": { "type": "string" },
+        "bannerUrl": { "type": "string", "description": "Custom shop banner image." },
+        "phoneNumber": { "type": "string" },
+        "location": { "type": "string" },
+        "isVerified": { "type": "boolean" },
+        "isIdentityVerified": { "type": "boolean", "description": "Whether the user has provided government ID." },
+        "isPremium": { "type": "boolean" },
+        "premiumSince": { "type": "string" },
+        "premiumExpiry": { "type": "string" },
+        "balance": { "type": "number", "default": 0, "description": "Earned revenue or ad credits available." },
+        "lastDailyClaim": { "type": "string", "description": "ISO timestamp of the last daily reward claim." },
+        "rating": { "type": "number", "default": 5 },
+        "reviewCount": { "type": "number", "default": 0 },
+        "joinedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "SearchAlert": {
+      "title": "Search Alert",
+      "description": "A saved search that notifies the user of new matching listings.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "query": { "type": "string" },
+        "category": { "type": "string" },
+        "maxPrice": { "type": "number" },
+        "active": { "type": "boolean", "default": true },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "Product": {
+      "title": "Product Listing",
+      "description": "An item or service listed for sale.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "sellerId": { "type": "string" },
+        "sellerName": { "type": "string" },
+        "sellerPhone": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "oldPrice": { "type": "number" },
+        "category": { "type": "string" },
+        "location": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "videoUrl": { "type": "string" },
+        "isPremium": { "type": "boolean" },
+        "safetyGrade": { "type": "string", "enum": ["A+", "A", "B", "C"], "default": "A" },
+        "status": { "type": "string", "enum": ["active", "sold", "deleted"] },
+        "views": { "type": "number", "default": 0 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sellerId", "title", "price", "category"]
+    },
+    "BuyerRequest": {
+      "title": "Buyer Request",
+      "description": "A post from a user looking for a specific item.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "buyerId": { "type": "string" },
+        "buyerName": { "type": "string" },
+        "itemWanted": { "type": "string" },
+        "budget": { "type": "number" },
+        "category": { "type": "string" },
+        "details": { "type": "string" },
+        "status": { "type": "string", "enum": ["open", "found", "closed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "Withdrawal": {
+      "title": "Revenue Withdrawal",
+      "description": "A record of a seller moving funds to their SIM card.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "amount": { "type": "number" },
+        "method": { "type": "string", "enum": ["MTN", "AIRTEL"] },
+        "phoneNumber": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "completed", "failed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "auth": {
+    "providers": ["email"]
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profile data."
+    },
+    "/users/{userId}/alerts/{alertId}": {
+      "schema": "SearchAlert",
+      "description": "User's saved search notifications."
+    },
+    "/users/{userId}/withdrawals/{withdrawalId}": {
+      "schema": "Withdrawal",
+      "description": "Seller revenue withdrawal history."
+    },
+    "/products/{productId}": {
+      "schema": "Product",
+      "description": "Global product listings."
+    },
+    "/buyer_requests/{requestId}": {
+      "schema": "BuyerRequest",
+      "description": "Public hub for buyers looking for items."
+    }
+  }
+}
